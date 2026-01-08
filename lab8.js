@@ -17,3 +17,36 @@
 // 7. The user can change the number of faces and roll the dice again.
 // 8. If the user enters an invalid input (e.g., a negative number or a string), an error message is displayed.
 
+// Create the roll dice function by passing an argument, in order to reutilize the same function
+// multiple times
+function rollDice(faces) {
+    if (faces < 1 || !Number.isInteger(faces)) {
+        throw new Error("Invalid number of faces");
+    }
+    return Math.floor(Math.random() * faces) + 1;
+}
+
+
+
+
+//populate the page with the rollDice button which on click will call the rollDice() function 
+function createDiceRoller() {
+    const container = document.getElementById("dice-container");
+    const input = document.createElement("input");
+    input.type = "number";
+    input.placeholder = "Number of Faces";
+    container.appendChild(input);
+
+    const button = document.createElement("button");
+    button.innerText = "Roll Dice";
+    button.onclick = () => {
+        const faces = parseInt(input.value);
+        try {
+            const result = rollDice(faces);
+            alert(`You rolled a ${result}`);
+        } catch (error) {
+            alert(error.message);
+        }
+    };
+    container.appendChild(button);
+}
