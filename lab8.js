@@ -20,33 +20,40 @@
 // Create the roll dice function by passing an argument, in order to reutilize the same function
 // multiple times
 function rollDice(faces) {
-    if (faces < 1 || !Number.isInteger(faces)) {
-        throw new Error("Invalid number of faces");
+    if (typeof faces !== "number" || faces <= 0) { // defensive if check toguard against unintended input #1
+        return alert("Faces must be a whole number greater than 0. Decimals are not allowed.");
     }
-    return Math.floor(Math.random() * faces) + 1;
+    return Math.floor(Math.random() * faces) + 1; //otherwise, roll the dice and return a random whole number within the possible range
 }
 
+//populate page with initial input field
+const container = document.getElementById("dice-container");
+const input = document.createElement("input");
+input.placeholder = "Number of Faces";
+// defensive if check toguard against unintended input #2
+input.type = "number";
+input.min = 1;        // lowest allowed value
+// input.max = 20;       // 20 seems safe if a maximum faces is needed, but for now we'll leave it open-ended
+input.step = 1;       // whole numbers only
+input.required = true;
+container.appendChild(input);
+
+
+//create button and add to page
+const button = document.createElement("button");
+button.textContent = "Roll Dice";
+document.body.appendChild(button);
 
 
 
-//populate the page with the rollDice button which on click will call the rollDice() function 
-function createDiceRoller() {
-    const container = document.getElementById("dice-container");
-    const input = document.createElement("input");
-    input.type = "number";
-    input.placeholder = "Number of Faces";
-    container.appendChild(input);
+//add event listener to button
+button.addEventListener("click", () => {
+    const faces = Math.floor(Number(input.value));
+    const result = rollDice(faces);
+    result.textContent = `Result: ${result}`;
 
-    const button = document.createElement("button");
-    button.innerText = "Roll Dice";
-    button.onclick = () => {
-        const faces = parseInt(input.value);
-        try {
-            const result = rollDice(faces);
-            alert(`You rolled a ${result}`);
-        } catch (error) {
-            alert(error.message);
-        }
-    };
-    container.appendChild(button);
-}
+    //now append result to document somewhere user can see it
+const visibleResultDiv = document.getElementById("result-container");
+visibleResultDiv.textContent = `Congratulations! You rolled: ${result}`;
+});
+
